@@ -5000,6 +5000,17 @@ if platform == "FanDuel":
             st.error(f"Could not read that FanDuel CSV: {exc}")
             workspace_stop(st, _loaded_slate_tabs, _pinned_slates)
 
+        # FanDuel entry templates identify the slate date in the original filename.
+        # Do not substitute today's date for a dated future slate.
+        from simmah_rotowire import salary_dates
+        if not salary_dates(fd_players):
+            _fd_date_match = re.search(r"FanDuel-NFL-(\d{4}-\d{2}-\d{2})-\d+", str(getattr(fd_file, "name", "")), re.I)
+            if _fd_date_match:
+                from datetime import date as _fd_date
+                try:
+                    fd_players["StartTime"] = _fd_date.fromisoformat(_fd_date_match.group(1)).isoformat()
+                except ValueError:
+                    pass
         fd_projection_platform = "FanDuel Single Game" if lineup_mode == "Single Game" else "FanDuel Full Roster"
         fd_players = apply_external_projection_sources(
             fd_players, fd_dff_projection_file, fd_draftedge_projection_file,
