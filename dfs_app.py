@@ -5883,7 +5883,8 @@ if platform == "FanDuel":
                                 "Top 10%": round(100 * float(compared["Top10"].mean()), 2),
                                 "Cash %": round(100 * float(compared["CashRate"].mean()), 2),
                             }])
-                            st.write("### Field Sanity Check")
+                            st.write("### Candidate Performance")
+                            st.caption("Average candidate finish rates, not an opponent-field sanity baseline.")
                             st.dataframe(injury_frame(st, _fd_sanity), use_container_width=True, hide_index=True)
                         # Keep the contest results area consistent with DraftKings Classic and Showdown.
                 else:
@@ -5930,6 +5931,15 @@ if platform == "FanDuel":
                 if lineup_mode == "Single Game" and (st.session_state.get("fd_single_game_evaluation_engine") != "shared-contest-mvp-v1" or st.session_state.get("fd_single_game_evaluation_context") != dict(st.session_state.get("selected_fd_contest") or {})):
                     fd_rank_source = None
                     st.warning("Run a fresh Single Game SIM to calculate shared-outcome finish rates.")
+                if isinstance(fd_rank_source, pd.DataFrame) and not fd_rank_source.empty and all(c in fd_rank_source.columns for c in ["Top1", "Top5", "Top10", "CashRate"]):
+                    st.write("### Candidate Performance")
+                    st.caption("Average candidate finish rates against the simulated field; not an opponent-field sanity baseline.")
+                    st.dataframe(pd.DataFrame([{
+                        "Top 1%": round(100 * float(fd_rank_source["Top1"].mean()), 2),
+                        "Top 5%": round(100 * float(fd_rank_source["Top5"].mean()), 2),
+                        "Top 10%": round(100 * float(fd_rank_source["Top10"].mean()), 2),
+                        "Cash %": round(100 * float(fd_rank_source["CashRate"].mean()), 2),
+                    }]), use_container_width=True, hide_index=True)
                 render_value_leverage_finder(fd_player_display, fd_rank_source,
                     st.session_state.get("fd_contest_field_" + lineup_mode.replace(" ", "_").lower()),
                     fd_slots, "fd_" + lineup_mode, "MVP" if lineup_mode == "Single Game" else None)
@@ -7673,7 +7683,8 @@ else:
                                 "Top 10%": round(100 * float(user_lineups["Top10"].mean()), 2),
                                 "Cash %": round(100 * float(user_lineups["CashRate"].mean()), 2),
                             }])
-                            st.write("### Field Sanity Check")
+                            st.write("### Candidate Performance")
+                            st.caption("Average candidate finish rates, not an opponent-field sanity baseline.")
                             st.dataframe(injury_frame(st, _classic_sanity), use_container_width=True, hide_index=True)
                         # Field ownership is already shown in the Player Pool.
                     else:
@@ -7695,7 +7706,8 @@ else:
                             "Top 10%": round(100 * float(_saved_classic_comparison["Top10"].mean()), 2),
                             "Cash %": round(100 * float(_saved_classic_comparison["CashRate"].mean()), 2),
                         }])
-                        st.write("### Field Sanity Check")
+                        st.write("### Candidate Performance")
+                        st.caption("Average candidate finish rates, not an opponent-field sanity baseline.")
                         st.dataframe(injury_frame(st, _saved_classic_sanity), use_container_width=True, hide_index=True)
 
             classic_results = st.session_state.get("classic_lineups")
