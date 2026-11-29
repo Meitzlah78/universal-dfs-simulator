@@ -5991,7 +5991,7 @@ if platform == "FanDuel":
                 fd_rank_source = fd_rank_source.sort_values(fd_rank_column, ascending=False, kind="stable").reset_index(drop=True)
                 fd_rank_count = st.number_input(
                     "Number of lineups to show", min_value=1, max_value=max(1, len(fd_rank_source)),
-                    value=min(20, max(1, len(fd_rank_source))), step=1,
+                    value=min(max(1, len(fd_rank_source)), max(1, len(fd_assignment_entries) if fd_all_contests else int((st.session_state.get("selected_fd_contest") or {}).get("your_entries") or 20))), step=1,
                     key="fd_rank_count_" + lineup_mode.replace(" ", "_").lower()
                 )
                 st.caption("Run SIM/contest comparison first for field-based estimates. Without a completed comparison, ranking uses the available lineup results as a temporary estimate.")
@@ -7776,7 +7776,7 @@ else:
                         "Number of lineups to show",
                         min_value=1,
                         max_value=min(5000, max(1, len(classic_portfolio_source))),
-                        value=min(20, max(1, len(classic_portfolio_source))),
+                        value=min(max(1, len(classic_portfolio_source)), max(1, len(entry_df) if dk_all_contests else int((st.session_state.get("selected_dk_contest") or {}).get("your_entries") or 20))),
                         step=1,
                         key="dk_classic_portfolio_count"
                     )
@@ -9402,16 +9402,17 @@ with _tab_build:
                 if classic_mode else ["Captain", "Flex1", "Flex2", "Flex3", "Flex4", "Flex5"]
             )
             portfolio_lineup_columns = [col for col in portfolio_lineup_columns if col in results_df.columns]
-            st.caption("Generate 5,000 candidates, then select up to 20 final lineups for your contest.")
+            _reserved_count = len(entry_df) if dk_all_contests else int((st.session_state.get("selected_dk_contest") or {}).get("your_entries") or 0)
+            st.caption("Select final lineups for your reserved contest entries.")
 
-            portfolio_limit = min(20, len(results_df))
+            portfolio_limit = min(len(results_df), max(1, _reserved_count or 20))
             portfolio_count = st.number_input(
                 "Number of lineups to show",
                 min_value=1,
                 max_value=max(1, portfolio_limit),
                 value=max(1, portfolio_limit),
                 step=1,
-                key="portfolio_count"
+                key=f"portfolio_count_reserved_{_reserved_count}_{portfolio_limit}"
             )
 
             portfolio_metric_label = st.selectbox(
