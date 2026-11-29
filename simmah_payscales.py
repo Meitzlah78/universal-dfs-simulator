@@ -72,7 +72,8 @@ def render_panel(st,active,format_name):
         if profiles[canonical_dime]['payouts'] == profiles[manual_dime]['payouts']:
             del profiles[manual_dime]
     profiles={pid:dict(p, name=payscale_name(p['name'])) for pid,p in profiles.items()}
-    choices={pid:p for pid,p in profiles.items() if p['site']==site}
+    choices={pid:p for pid,p in profiles.items() if p['site']==site and
+        (site!='DraftKings' or re.search(r'\b(?:dime package|jukebox)\b',p['name'],re.I))}
     st.write('### Saved payscales')
     # A format-wide widget carried the last contest's selection into another
     # contest. Keep the widget scoped to the uploaded contest instead.
