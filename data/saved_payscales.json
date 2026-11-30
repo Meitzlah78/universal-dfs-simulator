@@ -4421,6 +4421,144 @@
           0.2
         ]
       ]
+    },
+    "FanDuel:3500-sun-nfl-pooch-punt-83832": {
+      "name": "$3.5K Sun NFL Pooch Punt (150 Entries Max)",
+      "site": "FanDuel",
+      "format": "FanDuel Full Roster",
+      "payouts": [
+        [
+          1,
+          1,
+          150
+        ],
+        [
+          2,
+          2,
+          100
+        ],
+        [
+          3,
+          3,
+          70
+        ],
+        [
+          4,
+          4,
+          50
+        ],
+        [
+          5,
+          5,
+          30
+        ],
+        [
+          6,
+          6,
+          20
+        ],
+        [
+          7,
+          7,
+          15
+        ],
+        [
+          8,
+          8,
+          10
+        ],
+        [
+          9,
+          10,
+          7.5
+        ],
+        [
+          11,
+          12,
+          5
+        ],
+        [
+          13,
+          15,
+          4
+        ],
+        [
+          16,
+          20,
+          3
+        ],
+        [
+          21,
+          25,
+          2.5
+        ],
+        [
+          26,
+          30,
+          2
+        ],
+        [
+          31,
+          40,
+          1.5
+        ],
+        [
+          41,
+          60,
+          1.25
+        ],
+        [
+          61,
+          100,
+          1
+        ],
+        [
+          101,
+          150,
+          0.75
+        ],
+        [
+          151,
+          250,
+          0.5
+        ],
+        [
+          251,
+          500,
+          0.3
+        ],
+        [
+          501,
+          1000,
+          0.25
+        ],
+        [
+          1001,
+          3000,
+          0.2
+        ],
+        [
+          3001,
+          7500,
+          0.15
+        ],
+        [
+          7501,
+          22880,
+          0.1
+        ]
+      ],
+      "entry_fee": 0.05,
+      "max_entries_per_user": 150,
+      "prize_pool": 3500,
+      "verified_total_payout": 3500,
+      "paid_positions": 22880,
+      "field_size": 83832,
+      "current_entries_at_capture": 67706,
+      "your_entries_at_capture": 100,
+      "capacity_status": "exact user-provided capacity",
+      "source": "User-provided Prizes screenshot and lobby metadata",
+      "verified_date": "2026-11-29"
     }
   }
 }
