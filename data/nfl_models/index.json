@@ -5,6 +5,11 @@
       "file": "1fb46d07aab8899a.json",
       "sha256": "a46d77900da7c4dcdbb13c5ab94aef0728ecefe23f5448fb7b34160296ed35d9",
       "validation_through": "2026-10-26"
+    },
+    {
+      "file": "8e9113ef1786fdee.json",
+      "sha256": "f0876135fed8326748af93894defd3b837f2921be850dce2d0a56ae559649d33",
+      "validation_through": "2026-11-30"
     }
   ]
 }
