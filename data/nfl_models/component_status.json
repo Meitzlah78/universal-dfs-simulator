@@ -1,7 +1,5 @@
 {
-  "accepted_components": [
-    "pass_rate"
-  ],
+  "accepted_components": [],
   "active_version": "8e9113ef1786fdee",
   "component_validation": {
     "completion_rate": {
@@ -390,7 +388,7 @@
       "sha256": "41110dcaebf3aaa179ca3fa549a7a5ca34361a901ef2193c87e7591b48ce00b8"
     }
   ],
-  "status": "accepted",
+  "status": "already evaluated; waiting for new independent week",
   "training_games": 150,
   "training_through": "2026-11-16",
   "validation_from": "2026-11-25",
