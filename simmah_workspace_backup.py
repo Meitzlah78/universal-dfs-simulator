@@ -254,7 +254,21 @@ def path_for(owner, token, root=None):
 def write_backup(owner, raw, root=None, token=None):
     token=token or uuid.uuid4().hex
     path=path_for(owner,token,root);path.parent.mkdir(parents=True,exist_ok=True)
-    temporary=path.with_suffix('.tmp');temporary.write_bytes(raw);os.replace(temporary,path)
+    temporary=path.with_suffix('.tmp.'+uuid.uuid4().hex)
+    try:
+        with temporary.open('xb') as stream:
+            stream.write(raw)
+            stream.flush()
+            os.fsync(stream.fileno())
+        with temporary.open('rb') as stream:
+            if hashlib.file_digest(stream, 'sha256').hexdigest()!=digest(raw):
+                raise ValueError('Workspace staging checksum mismatch')
+        with zipfile.ZipFile(temporary) as bundle:
+            if bundle.testzip() is not None:
+                raise ValueError('Workspace staging ZIP is damaged')
+        os.replace(temporary,path)
+    finally:
+        temporary.unlink(missing_ok=True)
     return dict(token=token,digest=digest(raw),bytes=len(raw))
 
 
