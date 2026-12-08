@@ -60,6 +60,12 @@
       "activation_date": "2026-12-03",
       "file": "learned_roles/2026-12-03-eaff9e59676d.json",
       "sha256": "21119226796660444f64ce1e0c24a20f2e60c4e4fe89bdd5275235f50c0e1ad3"
+    },
+    {
+      "version": "2026-12-08-f95645666416",
+      "activation_date": "2026-12-08",
+      "file": "learned_roles/2026-12-08-f95645666416.json",
+      "sha256": "d38b2c4179d5aa19c905739816ac179f3be942e475159c36dadde172488f6a9f"
     }
   ]
 }
