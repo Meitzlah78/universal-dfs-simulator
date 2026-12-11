@@ -12,3 +12,7 @@ NFL,DK,Showdown,20261102,197302901,TUNING,Previously inspected in portfolio repl
 NFL,FD,Single_Game,20261102,136135-281362771,TUNING,Previously inspected in portfolio replay ledger; permanent exclusion from independent holdout
 NBA,DK,Classic,20261031,197321900,TUNING,Previously inspected in portfolio replay ledger; permanent exclusion from independent holdout
 NBA,FD,Full_Roster,20261031,136092-281336090,TUNING,Previously inspected in portfolio replay ledger; permanent exclusion from independent holdout
+NFL,DK,Classic,20261129,198126890,TUNING,Previously inspected contest audit
+NFL,DK,Showdown,20261130,198215070,TUNING,Previously inspected official ownership audit
+NFL,FD,Single_Game,20261130,137207-281743621,TUNING,Previously inspected salary audit
+NFL,FD,Single_Game,20261210,137700-281929107,TUNING,Previously inspected test archive; finalized standings not certified
