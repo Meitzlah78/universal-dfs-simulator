@@ -101,6 +101,8 @@ def restore(state,content):
         if str(key).startswith('game_lines_'):
             migrated='legacy_game_line_edits_'+str(key)[len('game_lines_'):]
             values.setdefault(migrated,decode(value))
+    # Decode every upload before mutating the active session.
+    uploads={k:StoredUpload(base64.b64decode(v['data'],validate=True),v['name']) for k,v in payload.get('uploads',{}).items()}
     for k in list(state):
         if str(k).startswith(('_slate_','$$')):continue
         try:del state[k]
@@ -109,7 +111,7 @@ def restore(state,content):
             # It is already cleared; continue restoring the saved build.
             pass
     state.update(values)
-    state['_slate_restored_uploads']={k:StoredUpload(base64.b64decode(v['data']),v['name']) for k,v in payload.get('uploads',{}).items()}
+    state['_slate_restored_uploads']=uploads
     state['_slate_widget_seen']={}
 
 
