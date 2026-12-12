@@ -383,7 +383,9 @@ def accept_selected_record(records, event):
     """A browser-only tab may be absent from server memory after a reboot."""
     selected = event.get('selected')
     if isinstance(selected, dict) and all(k in selected for k in ('id', 'data', 'name', 'snapshot')):
-        records[selected['id']] = selected
+        # Existing server records may contain a newer session checkpoint.
+        # Browser recovery is only authoritative for missing records.
+        return records.setdefault(selected['id'], selected)
     return selected
 
 
