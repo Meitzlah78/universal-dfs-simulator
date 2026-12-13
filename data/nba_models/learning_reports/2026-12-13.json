@@ -1,0 +1,15 @@
+{
+  "status": "pending",
+  "training_games": 391,
+  "selection_games": 15,
+  "validation_games": 9,
+  "training_before": "2026-12-08",
+  "selection_through": "2026-12-10",
+  "validation_start": "2026-12-11",
+  "validation_through": "2026-12-12",
+  "scope": "Player stat-rate accuracy conditional on observed minutes; not fantasy-point or ROI validation",
+  "reason": "Insufficient independent training/validation games",
+  "rejected_archive_games": [],
+  "corpus_games": 415,
+  "as_of": "2026-12-13"
+}
