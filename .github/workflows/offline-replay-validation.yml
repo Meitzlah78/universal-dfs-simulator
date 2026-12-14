@@ -1,0 +1,30 @@
+name: Offline replay validation
+on:
+  push:
+    branches: [codex/multiformat-portfolio-replay]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/codex/multiformat-portfolio-replay'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt pytest
+      - name: Run replay regression tests
+        shell: bash
+        run: |
+          mapfile -t tests < <(git ls-files | grep -Ei '(^|/)test[^/]*(replay|offline)[^/]*\.py$')
+          if [ ${#tests[@]} -eq 0 ]; then echo 'No replay tests found'; exit 1; fi
+          printf '%s\n' "${tests[@]}"
+          python -m pytest -q "${tests[@]}" --junitxml=offline-replay-results.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: offline-replay-results
+          path: offline-replay-results.xml
