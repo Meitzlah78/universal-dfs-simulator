@@ -2,13 +2,13 @@
   "active_component_version": "8e9113ef1786fdee",
   "active_update": true,
   "components": {
-    "completion_rate": "rejected event diagnostic",
+    "completion_rate": "candidate",
     "defensive_return_td_rate": "insufficient sample",
     "environment_sd": "awaiting full-engine training replays",
     "extra_point_rate": "rejected event diagnostic",
-    "field_goal_logit_offset": "rejected event diagnostic",
+    "field_goal_logit_offset": "candidate",
     "fumble_loss_rate": "rejected event diagnostic",
-    "interception_rate": "candidate",
+    "interception_rate": "rejected event diagnostic",
     "opportunity_concentration": "awaiting full-engine training replays",
     "pace_sd": "awaiting full-engine training replays",
     "pass_rate": "candidate",
@@ -27,7 +27,7 @@
   "full_game_update_active": false,
   "next_requirement": "Later complete frozen game replays; event diagnostics alone never activate a model.",
   "status": "validated event components active",
-  "training_games": 179,
-  "validation_games": 14,
-  "version": "989e5743869dd3f4"
+  "training_games": 193,
+  "validation_games": 15,
+  "version": "2a6e2be4e86457e9"
 }
