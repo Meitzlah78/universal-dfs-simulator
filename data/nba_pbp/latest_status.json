@@ -1,9 +1,9 @@
 {
-  "checked_at": "2026-12-14T23:15:18.445418-05:00",
-  "through_date": "2026-12-13",
-  "lookback_days": 74,
-  "downloaded": 5,
-  "already_archived": 415,
+  "checked_at": "2026-12-15T22:20:19.577819-05:00",
+  "through_date": "2026-12-14",
+  "lookback_days": 75,
+  "downloaded": 12,
+  "already_archived": 420,
   "failures": [
     {
       "date": "2026-10-05",
@@ -83,11 +83,6 @@
     {
       "date": "2026-12-04",
       "event_id": "401909451",
-      "reason": "NBA play-by-play final score does not match the official box score"
-    },
-    {
-      "date": "2026-12-13",
-      "event_id": "401910103",
       "reason": "NBA play-by-play final score does not match the official box score"
     }
   ]
