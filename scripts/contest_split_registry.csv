@@ -23,3 +23,44 @@ NFL,FD,Single_Game,20261217,137993-282025774,TUNING,Previously inspected finaliz
 NFL,FD,Full_Roster,20261129,137125-281697797,TUNING,Exact contest ID alias of 281697797; chronological salary replay
 NFL,FD,Full_Roster,20261206,137393-281822874,TUNING,Previously inspected chronological salary replay; permanent exclusion from independent holdout
 NFL,FD,Full_Roster,20261213,137707-281930577,TUNING,Previously inspected chronological salary replay; permanent exclusion from independent holdout
+NFL,FD,Single_Game,20261029,135860-281260558,TUNING,Inspected player outcome archive; permanent exclusion from holdout
+NFL,FD,Single_Game,20261101,136032-281318044,TUNING,Inspected player outcome archive; permanent exclusion from holdout
+NFL,FD,Single_Game,20261105,136167-281367223,TUNING,Inspected player outcome archive; permanent exclusion from holdout
+NFL,FD,Single_Game,20261109,136436-281471053,TUNING,Inspected player outcome archive; permanent exclusion from holdout
+NFL,FD,Single_Game,20261112,136467-281476418,TUNING,Inspected player outcome archive; permanent exclusion from holdout
+NFL,FD,Single_Game,20261116,136757-281579844,TUNING,Inspected player outcome archive; permanent exclusion from holdout
+NFL,FD,Single_Game,20261119,136793-281586456,TUNING,Inspected player outcome archive; permanent exclusion from holdout
+NFL,FD,Single_Game,20261123,136970-281681484,TUNING,Inspected player outcome archive; permanent exclusion from holdout
+NFL,FD,Single_Game,20261203,137384-281819206,TUNING,Inspected player outcome archive; permanent exclusion from holdout
+NFL,FD,Single_Game,20261206,137587-281890464,TUNING,Inspected player outcome archive; permanent exclusion from holdout
+NFL,FD,Single_Game,20261207,137684-281923884,TUNING,Inspected player outcome archive; permanent exclusion from holdout
+NFL,DK,Showdown,20261025,197054971,TUNING,Inspected player outcome archive; permanent exclusion from holdout
+NFL,DK,Showdown,20261026,197055079,TUNING,Inspected player outcome archive; permanent exclusion from holdout
+NFL,DK,Showdown,20261029,197208274,TUNING,Inspected player outcome archive; permanent exclusion from holdout
+NFL,DK,Showdown,20261105,197450250,TUNING,Inspected player outcome archive; permanent exclusion from holdout
+NFL,DK,Showdown,20261109,197536109,TUNING,Inspected player outcome archive; permanent exclusion from holdout
+NFL,DK,Showdown,20261112,197682214,TUNING,Inspected player outcome archive; permanent exclusion from holdout
+NFL,DK,Showdown,20261116,197774376,TUNING,Inspected player outcome archive; permanent exclusion from holdout
+NFL,DK,Showdown,20261119,197912912,TUNING,Inspected player outcome archive; permanent exclusion from holdout
+NFL,DK,Showdown,20261123,198005480,TUNING,Inspected player outcome archive; permanent exclusion from holdout
+NBA,FD,Full_Roster,20261028,135945-281297424,TUNING,Inspected player outcome archive; permanent exclusion from holdout
+NBA,FD,Full_Roster,20261030,136036-281319394,TUNING,Inspected player outcome archive; permanent exclusion from holdout
+NBA,FD,Full_Roster,20261104,136227-281386944,TUNING,Inspected player outcome archive; permanent exclusion from holdout
+NBA,FD,Full_Roster,20261107,136378-281443006,TUNING,Inspected player outcome archive; permanent exclusion from holdout
+NBA,FD,Full_Roster,20261110,136535-281491839,TUNING,Inspected player outcome archive; permanent exclusion from holdout
+NBA,FD,Full_Roster,20261113,136655-281538647,TUNING,Inspected player outcome archive; permanent exclusion from holdout
+NBA,FD,Full_Roster,20261120,136961-281643498,TUNING,Inspected player outcome archive; permanent exclusion from holdout
+NBA,DK,Classic,20261027,197196488,TUNING,Inspected player outcome archive; permanent exclusion from holdout
+NBA,DK,Classic,20261028,197232070,TUNING,Inspected player outcome archive; permanent exclusion from holdout
+NBA,DK,Classic,20261030,197290729,TUNING,Inspected player outcome archive; permanent exclusion from holdout
+NBA,DK,Classic,20261104,197435378,TUNING,Inspected player outcome archive; permanent exclusion from holdout
+NBA,DK,Classic,20261106,197518170,TUNING,Inspected player outcome archive; permanent exclusion from holdout
+NBA,DK,Classic,20261107,197553224,TUNING,Inspected player outcome archive; permanent exclusion from holdout
+NBA,DK,Classic,20261110,197667026,TUNING,Inspected player outcome archive; permanent exclusion from holdout
+NBA,DK,Classic,20261111,197703711,TUNING,Inspected player outcome archive; permanent exclusion from holdout
+NBA,DK,Classic,20261113,197761495,TUNING,Inspected player outcome archive; permanent exclusion from holdout
+NBA,DK,Classic,20261114,197815021,TUNING,Inspected player outcome archive; permanent exclusion from holdout
+NBA,DK,Classic,20261117,197900695,TUNING,Inspected player outcome archive; permanent exclusion from holdout
+NFL,FD,Single_Game,20261025,135719-281205182,TUNING,Inspected archive; lock unverified; date from capture
+NFL,FD,Single_Game,20261026,135830-281254012,TUNING,Inspected archive; lock unverified; date from capture
+NBA,FD,Full_Roster,20261027,135900-281270936,TUNING,Inspected post-lock archive; not valid replay
