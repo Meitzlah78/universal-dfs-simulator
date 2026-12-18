@@ -1,0 +1,89 @@
+{
+  "classification": "TUNING hindsight diagnostic; no promotion or portfolio constraints",
+  "results": [
+    {
+      "contest": "137393-281822874",
+      "candidate_count": 5000,
+      "known_actuals": 5000,
+      "actual_top1_threshold": 167.86,
+      "candidates_actual_top1": 75,
+      "oracle_best_score": 199.82,
+      "oracle_best_archived_top1_rank": 2027,
+      "oracle_top150_mean": 170.34666666666666,
+      "archived_rank_metrics": {
+        "Top1": {
+          "actual_top1_count": 5,
+          "actual_mean": 136.42839999999998,
+          "actual_best": 189.26,
+          "known_actuals": 150
+        },
+        "Expected ROI (%)": {
+          "actual_top1_count": 4,
+          "actual_mean": 135.99346666666665,
+          "actual_best": 189.26,
+          "known_actuals": 150
+        },
+        "SimMean": {
+          "actual_top1_count": 5,
+          "actual_mean": 139.07333333333332,
+          "actual_best": 174.02,
+          "known_actuals": 150
+        },
+        "SimP95": {
+          "actual_top1_count": 1,
+          "actual_mean": 128.45186666666666,
+          "actual_best": 174.02,
+          "known_actuals": 150
+        },
+        "SimP99": {
+          "actual_top1_count": 1,
+          "actual_mean": 123.82279999999999,
+          "actual_best": 174.02,
+          "known_actuals": 150
+        }
+      }
+    },
+    {
+      "contest": "137707-281930577",
+      "candidate_count": 5000,
+      "known_actuals": 4999,
+      "actual_top1_threshold": 197.34,
+      "candidates_actual_top1": 3,
+      "oracle_best_score": 229.74,
+      "oracle_best_archived_top1_rank": 1158,
+      "oracle_top150_mean": 177.41986666666668,
+      "archived_rank_metrics": {
+        "Top1": {
+          "actual_top1_count": 0,
+          "actual_mean": 126.10413333333332,
+          "actual_best": 185.24,
+          "known_actuals": 150
+        },
+        "Expected ROI (%)": {
+          "actual_top1_count": 0,
+          "actual_mean": 123.29346666666665,
+          "actual_best": 181.64,
+          "known_actuals": 150
+        },
+        "SimMean": {
+          "actual_top1_count": 0,
+          "actual_mean": 136.12199999999999,
+          "actual_best": 189.64,
+          "known_actuals": 150
+        },
+        "SimP95": {
+          "actual_top1_count": 0,
+          "actual_mean": 137.6736,
+          "actual_best": 189.64,
+          "known_actuals": 150
+        },
+        "SimP99": {
+          "actual_top1_count": 0,
+          "actual_mean": 137.8704,
+          "actual_best": 189.64,
+          "known_actuals": 150
+        }
+      }
+    }
+  ]
+}
