@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "classification": "TUNING",
+  "contest_id": "137993-282025774",
+  "slate_date_et": "2026-12-17",
+  "game": "SF@LAC",
+  "format": "FanDuel Single Game",
+  "official_lock_utc": "2026-12-18T01:15:00Z",
+  "archived_build_capture_utc": "2026-12-18T00:56:55.977346Z",
+  "capture_timestamp_independently_authenticated": false,
+  "archive_hashes_verified": 2,
+  "archive_sha256": {
+    "original_build": "c433450857774e1cc3001a169671e7c75aab6c6589fbcf91c2065d11de3f362b",
+    "latest_export": "c6f393ecfe040fb5274c7499bda0f7efae320530f94011fb2a5395e3be9ca065"
+  },
+  "standings": {
+    "filled_seats": 107784,
+    "unique_entry_ids": 107784,
+    "blank_lineups": 877,
+    "valid_populated": 106907,
+    "submitted_lineup_coverage": 1,
+    "filled_seat_coverage": 0.9918633563423143,
+    "original_salary_pool_players": 54,
+    "archived_active_players": 28,
+    "official_role_salary_disagreements": 0,
+    "ownership_sum_mvp_pct": 100,
+    "ownership_sum_flex_pct": 500
+  },
+  "field": {
+    "actual_count": 106907,
+    "archived_count": 10000,
+    "unused_salary_actual": {
+      "mean": 892.7965427895274,
+      "median": 400,
+      "p90": 2000,
+      "p99": 6800,
+      "share_at_least_5000": 0.017491838700926975
+    },
+    "unused_salary_archived": {
+      "mean": 2113.26,
+      "median": 1000,
+      "p90": 5500,
+      "p99": 13200,
+      "share_at_least_5000": 0.1192
+    },
+    "salary_wasserstein": 1249.2862940686766,
+    "realized_points_actual": {
+      "mean": 99.2027291009943,
+      "p90": 117.61,
+      "p99": 122.44,
+      "p999": 127.7794
+    },
+    "realized_points_archived": {
+      "mean": 98.763128,
+      "p90": 115.84,
+      "p99": 123.97,
+      "p999": 128.61
+    },
+    "generated_ownership_mae_pp": {
+      "MVP": 0.7645079714490511,
+      "FLEX": 3.0608120280382156
+    },
+    "reconstructed_vs_official_mae_pp": {
+      "MVP": 0.024968463518869364,
+      "FLEX": 0.07959108060132788
+    },
+    "duplicate_excess_entry_share_actual": 0.8886041138559683,
+    "duplicate_excess_entry_share_archived": 0.5034
+  },
+  "portfolio": {
+    "entries": 150,
+    "exact_export_matches": 150,
+    "cashes": 18,
+    "fees": 7.5,
+    "winnings": 1.8,
+    "best_rank": 18702,
+    "best_score": 116.87,
+    "mean_score": 92.87046666666666,
+    "predicted_cash_rate": 0.303784,
+    "predicted_roi_pct": 322.5527675138994,
+    "predicted_total_prize": 31.691457563542457,
+    "candidate_count": 5000,
+    "realized_candidates_at_or_above_top1_cutoff": 56,
+    "actual_top1_cutoff": 122.37,
+    "selected_top1_count": 0,
+    "best_candidate_score": 132.81,
+    "best_candidate_realized_rank": 6,
+    "best_candidate_expected_roi_rank": 1309,
+    "best_candidate_top1_rank": 1867
+  },
+  "limitations": [
+    "Archived opponent field comparison, not fresh seeded production replay.",
+    "Blank entries excluded; full submitted status not independently authenticated.",
+    "Actual ownership denominator is populated valid entries; official ownership may use total seats.",
+    "Not independent holdout or model promotion evidence."
+  ]
+}
