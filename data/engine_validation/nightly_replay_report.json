@@ -1,0 +1,31 @@
+{
+  "audited_total": 60,
+  "blocked": [
+    {
+      "error": "lock timestamp unavailable",
+      "key": "NFL:135719-281205182",
+      "stage": "audit"
+    },
+    {
+      "error": "lock timestamp unavailable",
+      "key": "NFL:135830-281254012",
+      "stage": "audit"
+    },
+    {
+      "error": "post-lock capture 2026-10-27T23:58:56.136565+00:00 >= 2026-10-27T19:30:00-04:00",
+      "key": "NBA:135900-281270936",
+      "stage": "audit"
+    }
+  ],
+  "counts": {
+    "TUNING": 63,
+    "cache_hits": 63
+  },
+  "holdout_verified": 0,
+  "pending_replays": 57,
+  "promotion": "BLOCKED: no independent holdout evaluation; retrospective player-score comparisons do not prove lineup ROI",
+  "replayed_total": 3,
+  "runtime_seconds": 1.8777265130000842,
+  "schema": 1,
+  "scope": "TUNING archived player outcomes; no certification of finalized submitted-entry coverage, ownership or salary learning"
+}
