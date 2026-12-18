@@ -20,3 +20,6 @@ NFL,FD,Full_Roster,20261129,281697797,TUNING,Previously inspected salary history
 NFL,FD,Single_Game,20261213,137811-281967346,TUNING,Previously inspected finalized contest audit; permanent exclusion from independent holdout
 NFL,FD,Single_Game,20261214,137960-282019729,TUNING,Previously inspected finalized contest audit; permanent exclusion from independent holdout
 NFL,FD,Single_Game,20261217,137993-282025774,TUNING,Previously inspected finalized contest audit; permanent exclusion from independent holdout
+NFL,FD,Full_Roster,20261129,137125-281697797,TUNING,Exact contest ID alias of 281697797; chronological salary replay
+NFL,FD,Full_Roster,20261206,137393-281822874,TUNING,Previously inspected chronological salary replay; permanent exclusion from independent holdout
+NFL,FD,Full_Roster,20261213,137707-281930577,TUNING,Previously inspected chronological salary replay; permanent exclusion from independent holdout
