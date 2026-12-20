@@ -1,0 +1,89 @@
+{
+  "split": "TUNING",
+  "actual_coverage": 0.9934989025670389,
+  "actual_valid": 83287,
+  "actual_sample_unique": 4937,
+  "actual_score_mean": 125.02642885444307,
+  "actual_score_p90_p99_p999": [
+    145.44,
+    157.14,
+    164.14
+  ],
+  "A_proposal_seconds": 0.3665338079999856,
+  "A_proposals": 86016,
+  "early_proposal_seconds": 0.648991068999976,
+  "early_proposals": 98304,
+  "oracle_weight_and_sample_seconds": 0.05033319500012112,
+  "row_ess": 0.7125937594634132,
+  "row_max_weight_multiple": 10.968098262634026,
+  "canonical_max_weight_multiple_vs_uniform_unique": 60.49153150171288,
+  "canonical_max_mass": 0.013701366138553312,
+  "metrics": [
+    {
+      "label": "archived final opponent field",
+      "rows": 10000,
+      "salary_W1": 211.75597680310253,
+      "ownership_mae_active": 8.632501083936003,
+      "position_mae": {
+        "QB": 1.8614766410124028,
+        "RB": 7.091154791154792,
+        "WR": 8.049637371105607,
+        "TE": 6.174159167881958,
+        "D": 30.83758947975074,
+        "FLEX": 3.046317521237461
+      },
+      "unique": 2631,
+      "score_mean": 120.625722,
+      "score_p90_p99_p999": [
+        133.04,
+        144.44,
+        155.24
+      ]
+    },
+    {
+      "label": "early unweighted shared draws",
+      "rows": 10000,
+      "salary_W1": 161.73597680310252,
+      "ownership_mae_active": 7.449725669694572,
+      "position_mae": {
+        "QB": 1.4964766410124035,
+        "RB": 7.123676433187762,
+        "WR": 8.682854494371599,
+        "TE": 8.746645990555363,
+        "D": 3.3024105202492593,
+        "FLEX": 3.476146311262105
+      },
+      "unique": 2752,
+      "score_mean": 119.33502600000003,
+      "score_p90_p99_p999": [
+        133.04,
+        144.84200000000004,
+        153.54010000000002
+      ]
+    },
+    {
+      "label": "early salary_DST oracle draws",
+      "rows": 10000,
+      "salary_W1": 54.79901461212434,
+      "ownership_mae_active": 6.60689732824784,
+      "position_mae": {
+        "QB": 1.6614766410124036,
+        "RB": 6.534585524096851,
+        "WR": 8.09558176709887,
+        "TE": 7.65803779516796,
+        "D": 0.14720454572742314,
+        "FLEX": 3.2280947232748365
+      },
+      "unique": 2949,
+      "score_mean": 119.32252000000003,
+      "score_p90_p99_p999": [
+        134.34,
+        147.54300000000006,
+        156.14180000000036
+      ]
+    }
+  ],
+  "contest_id": "137994-282027559",
+  "method": "Oracle reweight using actual coarse salary × DST joint frequency; known-outcome TUNING only. Equal-size 10k draws, independent seed 123. All sample rosters checked for legality. No prior-trained model or holdout.",
+  "limitation": "Conditional actual player scoring; proposal + reweight/resample runtime only, excludes full contest evaluation; canonical concentration exceeds 20x uniform unique, row cap passes. Noncompletion fraction uses attempted minus retained, includes final batch truncation."
+}
