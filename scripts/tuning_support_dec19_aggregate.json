@@ -1,0 +1,77 @@
+{
+  "contest": "137994-282027559",
+  "split": "TUNING",
+  "method": "Oracle feasibility only: finalized salary/DST frequency targets; shared no-artificial-floor/no-acceptance-curve proposal pool; unbounded target/source frequency ratios normalized over supported strata. Unsupported exact salary mass explicitly flagged; no trained model or holdout claims.",
+  "valid": 83287,
+  "submitted": 83832,
+  "outside_archived_pool_player_slots": 594,
+  "outside_archived_pool_players": 30,
+  "thresholds_proposed": {
+    "ess_ratio_min": 0.2,
+    "normalized_proposal_row_weight_multiple_max": 20
+  },
+  "results": [
+    {
+      "n": 15000,
+      "baseline_seconds": 0.416818896,
+      "baseline_proposals": 86016,
+      "baseline_exact_archived_match": true,
+      "shared_pool_seconds": 0.324352033,
+      "unique": 3673,
+      "exact_salary": {
+        "unsupported_pct": 1.484025118,
+        "ess_ratio": 0.747949427,
+        "max_multiple": 28.88447429
+      },
+      "coarse_salary": {
+        "unsupported_pct": 0,
+        "ess_ratio": 0.737765083,
+        "max_multiple": 6.682952363
+      },
+      "dst": {
+        "unsupported_pct": 0,
+        "ess_ratio": 0.063738733,
+        "max_multiple": 25.251934813
+      },
+      "joint_coarse_salary_dst": {
+        "unsupported_pct": 0,
+        "ess_ratio": 0.045731025,
+        "max_multiple": 55.262440202
+      }
+    },
+    {
+      "n": 100000,
+      "baseline_seconds": 2.863578206,
+      "baseline_proposals": 577536,
+      "shared_pool_seconds": 2.230669729,
+      "unique": 11875,
+      "exact_salary": {
+        "unsupported_pct": 0.787637927,
+        "ess_ratio": 0.642549554,
+        "max_multiple": 80.478270867
+      },
+      "coarse_salary": {
+        "unsupported_pct": 0,
+        "ess_ratio": 0.76628696,
+        "max_multiple": 5.801635252
+      },
+      "dst": {
+        "unsupported_pct": 0,
+        "ess_ratio": 0.063592796,
+        "max_multiple": 25.311532604
+      },
+      "joint_coarse_salary_dst": {
+        "unsupported_pct": 0,
+        "ess_ratio": 0.046911754,
+        "max_multiple": 52.738525074
+      }
+    }
+  ],
+  "limitations": [
+    "Oracle uses actual outcomes for tuning support diagnostic only; cannot be used in production or evaluated as a trained model.",
+    "Coarse salary bins combine all values below 59000; no inference about tail shape from coarse pass.",
+    "ESS and maximum ratio per proposal row, not aggregated canonical-roster mass; duplicate concentration check still needed.",
+    "Runtime is archived proposal generator only, not complete contest simulation or Stage 2 production end-to-end latency; cannot freeze absolute SLA yet.",
+    "No holdouts opened."
+  ]
+}
