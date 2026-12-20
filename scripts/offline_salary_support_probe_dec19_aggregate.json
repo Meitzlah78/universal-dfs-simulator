@@ -1,0 +1,52 @@
+{
+  "split": "TUNING",
+  "seed": 123,
+  "history_scope": "Full roster slates with at least eight games; salary usage only",
+  "history_entries": 568465,
+  "note": "Mechanism isolation only; not a learned model or Rattle execution.",
+  "results": {
+    "baseline": {
+      "seconds": 0.3869,
+      "rows": 15000,
+      "proposals": 86016,
+      "min_salary": 59000,
+      "mean_salary": 59917.64666666667,
+      "full_salary_pct": 53.959999999999994,
+      "under_59000_pct": 0,
+      "unique": 2863,
+      "exact_archived_match": true
+    },
+    "remove_floor": {
+      "seconds": 0.3552,
+      "rows": 15000,
+      "proposals": 81920,
+      "min_salary": 58800,
+      "mean_salary": 59918.66,
+      "full_salary_pct": 53.97333333333333,
+      "under_59000_pct": 0.013333333333333334,
+      "unique": 2874,
+      "exact_archived_match": false
+    },
+    "remove_floor_and_curve": {
+      "seconds": 0.3156,
+      "rows": 15000,
+      "proposals": 69632,
+      "min_salary": 57200,
+      "mean_salary": 59856.94666666666,
+      "full_salary_pct": 44.88666666666667,
+      "under_59000_pct": 0.8733333333333333,
+      "unique": 3673,
+      "exact_archived_match": false
+    }
+  },
+  "contest_id": "137994-282027559",
+  "archive": "Simmah_NFL_FanDuel_Full_Roster_137994-282027559_20261219T215315Z_6259f76d8f_Calibration_Solver.zip",
+  "finalized_actual": {
+    "valid": 83287,
+    "submitted": 83832,
+    "full_salary_pct": 39.62202984859582,
+    "under_59000_pct": 5.836445063455281,
+    "mean_salary": 59697.1640231969
+  },
+  "rattle_status": "Blocked: R/Rscript unavailable; apt-get download r-base-core could not locate package. Not an independent holdout."
+}
