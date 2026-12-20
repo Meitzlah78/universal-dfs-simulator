@@ -1,0 +1,97 @@
+{
+  "contest": "137994-282027559",
+  "split": "TUNING",
+  "valid_entries": 83287,
+  "submitted_seats": 83832,
+  "n": 15000,
+  "seed": 123,
+  "setup": "All variants remove artificial floor and salary acceptance curve, preserve roster feasibility, stack requirement, team limit and quality bias. Original archived ownership weights retained or DST entries set equal before existing mean blend. The known finalized target is used for descriptive/oracle feasibility only.",
+  "actual_dst_pct": {
+    "SEA": 60.77,
+    "PHI": 10.41,
+    "CHI": 10.06,
+    "BUF": 18.76
+  },
+  "variants": [
+    {
+      "name": "last_original",
+      "seconds": 0.309712938,
+      "proposals": 69632,
+      "unique": 3673,
+      "salary_W1": 159.78264347,
+      "dst_mae_pp": 31.8670516,
+      "dst_pct": [
+        2.41,
+        5.6,
+        9.5,
+        82.49
+      ],
+      "dst_ess": 0.063738733,
+      "dst_max_weight": 25.251935,
+      "joint_ess": 0.045731025,
+      "joint_max_weight": 55.26244
+    },
+    {
+      "name": "last_equal",
+      "seconds": 0.308872835,
+      "proposals": 69632,
+      "unique": 3781,
+      "salary_W1": 163.9359768,
+      "dst_mae_pp": 31.83925615,
+      "dst_pct": [
+        0.95,
+        6.55,
+        16.79,
+        75.7
+      ],
+      "dst_ess": 0.025632067,
+      "dst_max_weight": 63.747891,
+      "joint_ess": 0.018260121,
+      "joint_max_weight": 138.156101
+    },
+    {
+      "name": "second_original",
+      "seconds": 0.577924072,
+      "proposals": 98304,
+      "unique": 4415,
+      "salary_W1": 164.4959768,
+      "dst_mae_pp": 3.77074385,
+      "dst_pct": [
+        67.71,
+        11.01,
+        6.05,
+        15.23
+      ],
+      "dst_ess": 0.959493768,
+      "dst_max_weight": 1.662997,
+      "joint_ess": 0.712593759,
+      "joint_max_weight": 10.968098
+    },
+    {
+      "name": "second_equal",
+      "seconds": 0.500433194,
+      "proposals": 77824,
+      "unique": 4955,
+      "salary_W1": 146.62264347,
+      "dst_mae_pp": 20.07982822,
+      "dst_pct": [
+        20.61,
+        29.25,
+        24.94,
+        25.19
+      ],
+      "dst_ess": 0.49775549,
+      "dst_max_weight": 2.948237,
+      "joint_ess": 0.40475406,
+      "joint_max_weight": 10.070599
+    }
+  ],
+  "dst_pct_order": [
+    "SEA",
+    "PHI",
+    "CHI",
+    "BUF"
+  ],
+  "legality_check": "60000 rows checked for exact eligible slots, no duplicate player, cap, both games and team limit; all passed",
+  "constraints": "Per proposal row weights, coarse salary categories combine below 59000. Does not test full player ownership or exact low salary support; no claim of promotion or measured end-to-end runtime."
+}
