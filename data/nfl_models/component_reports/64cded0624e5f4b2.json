@@ -1,0 +1,387 @@
+{
+  "accepted_components": [],
+  "component_validation": {
+    "completion_rate": {
+      "accepted": false,
+      "baseline": 0.64,
+      "baseline_loss": 0.634030338210235,
+      "candidate_loss": 0.6322938271021101,
+      "familywise_95pct_upper_loss_change": 0.00103377471282614,
+      "fitted": 0.6551978373064635,
+      "game_loss_changes": {
+        "2026_15_ATL_WAS": -0.00279938358629106,
+        "2026_15_BAL_PIT": -0.0012682967878396845,
+        "2026_15_CHI_BUF": -0.0023254757677226845,
+        "2026_15_CIN_CAR": -0.0009556100473110396,
+        "2026_15_CLE_NYG": 0.0008976308782622233,
+        "2026_15_DAL_LA": -0.005876001398273378,
+        "2026_15_DEN_LV": -0.006554191687254796,
+        "2026_15_DET_MIN": -0.010546225745619142,
+        "2026_15_IND_TEN": 0.0016274543309702239,
+        "2026_15_JAX_HOU": 0.0035881191509978816,
+        "2026_15_MIA_GB": -0.0007959402223604028,
+        "2026_15_NE_KC": 0.005074777091458427,
+        "2026_15_NO_TB": 0.00046613747603074795,
+        "2026_15_NYJ_ARI": -0.0009102200365889157,
+        "2026_15_SEA_PHI": -0.004093847879527268,
+        "2026_15_SF_LAC": -0.003313103498929326
+      },
+      "games": 16,
+      "reason": "improvement not established",
+      "relative_gain": 0.0027388454518229785,
+      "selection_count": 974,
+      "training_count": 12107,
+      "validation_count": 979
+    },
+    "defensive_return_td_rate": {
+      "accepted": false,
+      "reason": "missing or insufficient observed events",
+      "selection_count": 32,
+      "training_count": 485,
+      "validation_count": 42
+    },
+    "extra_point_rate": {
+      "accepted": false,
+      "baseline": 0.9468,
+      "fitted": 0.953989847715736,
+      "reason": "rejected on selection games"
+    },
+    "field_goal_logit_offset": {
+      "accepted": false,
+      "baseline": 0.0,
+      "baseline_loss": 0.49138196266823,
+      "candidate_loss": 0.45937057148155014,
+      "familywise_95pct_upper_loss_change": 0.032574735909525185,
+      "fitted": -0.35904949982562256,
+      "game_loss_changes": {
+        "2026_15_ATL_WAS": -0.26393521690366795,
+        "2026_15_BAL_PIT": 0.037004747763045354,
+        "2026_15_CHI_BUF": -0.07137569776778618,
+        "2026_15_CIN_CAR": 0.03952210397496128,
+        "2026_15_CLE_NYG": -0.09835629156487702,
+        "2026_15_DAL_LA": 0.03722021520507157,
+        "2026_15_DEN_LV": 0.0539874723538315,
+        "2026_15_DET_MIN": 0.06080771542244326,
+        "2026_15_IND_TEN": 0.01606390550943182,
+        "2026_15_JAX_HOU": 0.05727887298353007,
+        "2026_15_NE_KC": 0.009760006686018785,
+        "2026_15_NO_TB": -0.07447494717669034,
+        "2026_15_NYJ_ARI": -0.1053889368317138,
+        "2026_15_SEA_PHI": 0.025055046758044278,
+        "2026_15_SF_LAC": -0.20333986421183825
+      },
+      "games": 15,
+      "reason": "improvement not established",
+      "relative_gain": 0.06514563744435421,
+      "selection_count": 63,
+      "training_count": 804,
+      "validation_count": 53
+    },
+    "fumble_loss_rate": {
+      "accepted": false,
+      "baseline": 0.0064,
+      "fitted": 0.008871587142932295,
+      "reason": "rejected on selection games"
+    },
+    "interception_rate": {
+      "accepted": false,
+      "baseline": 0.021,
+      "fitted": 0.023139106771250202,
+      "reason": "rejected on selection games"
+    },
+    "pass_rate": {
+      "accepted": false,
+      "baseline": 0.5653455617425484,
+      "baseline_loss": 0.6940903082297316,
+      "candidate_loss": 0.6931336739975499,
+      "familywise_95pct_upper_loss_change": 0.0007598019283945563,
+      "fitted": 0.5581105503522715,
+      "game_loss_changes": {
+        "2026_15_ATL_WAS": -0.0009779015507315192,
+        "2026_15_BAL_PIT": 0.0010215736269173492,
+        "2026_15_CHI_BUF": -0.0011610819810528028,
+        "2026_15_CIN_CAR": 0.00157682217649191,
+        "2026_15_CLE_NYG": -0.004753011288657127,
+        "2026_15_DAL_LA": -0.0022506230941609084,
+        "2026_15_DEN_LV": 0.0007360827847215923,
+        "2026_15_DET_MIN": 0.0009658343902807509,
+        "2026_15_IND_TEN": 0.003453592206589917,
+        "2026_15_JAX_HOU": -0.0008122789284549237,
+        "2026_15_MIA_GB": -0.002140699064944851,
+        "2026_15_NE_KC": -0.001598068033180966,
+        "2026_15_NO_TB": 9.065095947580204e-05,
+        "2026_15_NYJ_ARI": -0.007028250967374361,
+        "2026_15_SEA_PHI": -0.0006146289138477812,
+        "2026_15_SF_LAC": -0.001814160036980872
+      },
+      "games": 16,
+      "reason": "improvement not established",
+      "relative_gain": 0.0013782561445378524,
+      "selection_count": 1103,
+      "training_count": 15156,
+      "validation_count": 1419
+    },
+    "receiving_shape": {
+      "accepted": false,
+      "baseline": 1.5,
+      "baseline_loss": 4.7786428719110425,
+      "candidate_loss": 4.776090994284757,
+      "familywise_95pct_upper_loss_change": 0.01630639276587786,
+      "fitted": 1.706084010543666,
+      "game_loss_changes": {
+        "2026_15_ATL_WAS": -0.03364333689986321,
+        "2026_15_BAL_PIT": -0.009762179701529039,
+        "2026_15_CHI_BUF": -0.03799374359259655,
+        "2026_15_CIN_CAR": 0.029660472414898997,
+        "2026_15_CLE_NYG": -0.026938846913604486,
+        "2026_15_DAL_LA": 0.022862402152522776,
+        "2026_15_DEN_LV": -0.004080748277808688,
+        "2026_15_DET_MIN": 0.036038215096475756,
+        "2026_15_IND_TEN": -0.012084544146267362,
+        "2026_15_JAX_HOU": 0.025003694552015343,
+        "2026_15_MIA_GB": -9.096803093733286e-05,
+        "2026_15_NE_KC": -0.025881028084501878,
+        "2026_15_NO_TB": 0.004967940601013687,
+        "2026_15_NYJ_ARI": 0.036241090399518505,
+        "2026_15_SEA_PHI": -0.02556040491462852,
+        "2026_15_SF_LAC": -0.019568056675270284
+      },
+      "games": 16,
+      "reason": "improvement not established",
+      "relative_gain": 0.0005340172293027232,
+      "selection_count": 648,
+      "tail_validation": {
+        "accepted": false,
+        "baseline_loss": 0.07225345177754461,
+        "candidate_loss": 0.07226996308242882,
+        "familywise_95pct_upper_loss_change": 0.0004658915949408031,
+        "game_loss_changes": {
+          "2026_15_ATL_WAS": 0.0004328941185753471,
+          "2026_15_BAL_PIT": -0.0005040053678797111,
+          "2026_15_CHI_BUF": 0.00043850036190477837,
+          "2026_15_CIN_CAR": 0.0004754192007529745,
+          "2026_15_CLE_NYG": 0.0004427919075092185,
+          "2026_15_DAL_LA": 0.00015321684341686181,
+          "2026_15_DEN_LV": 0.0003834620373419084,
+          "2026_15_DET_MIN": -0.0005412023481542877,
+          "2026_15_IND_TEN": -0.0003669542721268654,
+          "2026_15_JAX_HOU": -0.0006239970421509505,
+          "2026_15_MIA_GB": 2.4711529830301338e-05,
+          "2026_15_NE_KC": -0.0007589415001105076,
+          "2026_15_NO_TB": -0.0003019800497454303,
+          "2026_15_NYJ_ARI": 0.0014627620225875215,
+          "2026_15_SEA_PHI": -0.0002916964957895077,
+          "2026_15_SF_LAC": -0.00016080006781435396
+        },
+        "games": 16,
+        "reason": "improvement not established",
+        "relative_gain": -0.00022851925379345774
+      },
+      "training_count": 7934,
+      "validation_count": 660
+    },
+    "rushing_distribution": {
+      "accepted": false,
+      "baseline": {
+        "df": 3.0,
+        "sd": 6.0
+      },
+      "fitted": {
+        "df": 3.0,
+        "sd": 6.0
+      },
+      "reason": "rejected on selection games"
+    },
+    "sack_rate": {
+      "accepted": false,
+      "baseline": 0.065,
+      "baseline_loss": 0.2665471060087509,
+      "candidate_loss": 0.26604882192196977,
+      "familywise_95pct_upper_loss_change": 0.0006961041501342742,
+      "fitted": 0.06900022366360993,
+      "game_loss_changes": {
+        "2026_15_ATL_WAS": 0.00034841727030562875,
+        "2026_15_BAL_PIT": 0.0005221999900788532,
+        "2026_15_CHI_BUF": -0.0028247264648122994,
+        "2026_15_CIN_CAR": 0.0025574931045396487,
+        "2026_15_CLE_NYG": 0.00011292909206231383,
+        "2026_15_DAL_LA": 0.0008583867991638905,
+        "2026_15_DEN_LV": -0.00022025200519615318,
+        "2026_15_DET_MIN": -0.0023628940806145193,
+        "2026_15_IND_TEN": -0.0008333052241520922,
+        "2026_15_JAX_HOU": 0.001544207889697391,
+        "2026_15_MIA_GB": -0.002958919270786675,
+        "2026_15_NE_KC": -0.0012785919611940089,
+        "2026_15_NO_TB": -0.0017675047636895869,
+        "2026_15_NYJ_ARI": 0.00057676944314769,
+        "2026_15_SEA_PHI": -0.0019070208239549968,
+        "2026_15_SF_LAC": -0.0003397343830933708
+      },
+      "games": 16,
+      "reason": "improvement not established",
+      "relative_gain": 0.0018694034770904019,
+      "selection_count": 1066,
+      "training_count": 13313,
+      "validation_count": 1084
+    },
+    "two_point_pass_share": {
+      "accepted": false,
+      "reason": "missing or insufficient observed events",
+      "selection_count": 3,
+      "training_count": 82,
+      "validation_count": 8
+    },
+    "two_point_pass_success": {
+      "accepted": false,
+      "reason": "missing or insufficient observed events",
+      "selection_count": 3,
+      "training_count": 66,
+      "validation_count": 5
+    },
+    "two_point_rate": {
+      "accepted": false,
+      "baseline": 0.097,
+      "baseline_loss": 0.2871203673827607,
+      "candidate_loss": 0.28600014956767084,
+      "familywise_95pct_upper_loss_change": 0.012260367633766457,
+      "fitted": 0.085941893158388,
+      "game_loss_changes": {
+        "2026_15_ATL_WAS": 0.010030270058957125,
+        "2026_15_BAL_PIT": -0.012171590241367616,
+        "2026_15_CHI_BUF": 0.004479804983875901,
+        "2026_15_CIN_CAR": -0.012171590241367616,
+        "2026_15_CLE_NYG": -0.012171590241367616,
+        "2026_15_DAL_LA": -0.012171590241367616,
+        "2026_15_DEN_LV": -0.012171590241367616,
+        "2026_15_DET_MIN": -0.012171590241367616,
+        "2026_15_IND_TEN": -0.012171590241367616,
+        "2026_15_JAX_HOU": -0.012171590241367616,
+        "2026_15_MIA_GB": -0.012171590241367616,
+        "2026_15_NE_KC": -0.012171590241367616,
+        "2026_15_NO_TB": 0.03223213035928174,
+        "2026_15_NYJ_ARI": 0.010030270058957125,
+        "2026_15_SEA_PHI": 0.021131200209119294,
+        "2026_15_SF_LAC": 0.025888741702046136
+      },
+      "games": 16,
+      "reason": "improvement not established",
+      "relative_gain": 0.0039015616527007402,
+      "selection_count": 82,
+      "training_count": 967,
+      "validation_count": 86
+    },
+    "two_point_run_success": {
+      "accepted": false,
+      "reason": "missing or insufficient observed events",
+      "selection_count": 0,
+      "training_count": 16,
+      "validation_count": 3
+    }
+  },
+  "engine_sha256": "53a21ff7aaedaa4e926b20a17bf975c7843432573d8490c9848beeddfbca4b90",
+  "limitations": [
+    "Conditional event distribution validation, not whole-game fantasy accuracy or ROI validation.",
+    "Existing engine event-support limitations are preserved; unknown actual events are never zero-filled.",
+    "Current published archives may contain later statistical corrections; this historical trial is retrospective."
+  ],
+  "parameters": {
+    "pass_rate": 0.5653455617425484,
+    "rushing_df": 3.0,
+    "rushing_sd": 6.0
+  },
+  "parent_version": "8e9113ef1786fdee",
+  "players": {},
+  "remaining_scope": {
+    "joint_correlations": "requires frozen full-game replay validation",
+    "kicking_and_defense": "component activation only where observed flags and sample sizes pass",
+    "player_roles": "requires longer per-player histories and independent opportunity validation"
+  },
+  "schema": 1,
+  "selection_games": 15,
+  "selection_through": "2026-12-14",
+  "sources": [
+    {
+      "path": "2026_week_01.csv.gz",
+      "rows": 2756,
+      "sha256": "dd1726f22b7bbecd3c292fa8b07f7762f813cf3f4c2ea3261fcd2284a938d4f7"
+    },
+    {
+      "path": "2026_week_02.csv.gz",
+      "rows": 2733,
+      "sha256": "b338616f52f0fee467fc0dea8ad9233b36803b2e5c4f03790929576f74e3f7d0"
+    },
+    {
+      "path": "2026_week_03.csv.gz",
+      "rows": 2822,
+      "sha256": "50cf918af19f9061c1ab633d2df5f68dad3abb9737196f1dac5e0dd3e3f29a17"
+    },
+    {
+      "path": "2026_week_04.csv.gz",
+      "rows": 2844,
+      "sha256": "6faf69c3b2fed7ddcc0754105191bf1c8b80710fbdecaab8652b5cfa1d832446"
+    },
+    {
+      "path": "2026_week_05.csv.gz",
+      "rows": 2687,
+      "sha256": "29f11744750209c7c8d0bd967b98baa07c29af4840334c4db19ce68566aa592b"
+    },
+    {
+      "path": "2026_week_06.csv.gz",
+      "rows": 2538,
+      "sha256": "04f8ee81d6fff8c33ec00455e5ea7e64df395fe07b549fcef0c045b6bd875cc2"
+    },
+    {
+      "path": "2026_week_07.csv.gz",
+      "rows": 2358,
+      "sha256": "2362b645c3fc44a368e4f57d017ea71fa4e2c9ae6e5595a58c4514831d3ce425"
+    },
+    {
+      "path": "2026_week_08.csv.gz",
+      "rows": 2453,
+      "sha256": "ccd39c00850ee37a2a60ce362ebbf15e0a508173083ee0324a55f075ecd7cf24"
+    },
+    {
+      "path": "2026_week_09.csv.gz",
+      "rows": 2631,
+      "sha256": "ae43bbc5ff0cbfff1ab0d0a8b5b0c5e54f0ec0ded40e7a5d7634f8713c90afd8"
+    },
+    {
+      "path": "2026_week_10.csv.gz",
+      "rows": 2424,
+      "sha256": "392e66163687851ba2f43dd2ec1a9dbba94a98ad3086affc84b8c8df6fbd8196"
+    },
+    {
+      "path": "2026_week_11.csv.gz",
+      "rows": 2221,
+      "sha256": "34862ac6df0d6bac48a63f3d8b396de51b62c0797ceffc16424066ea2794fdce"
+    },
+    {
+      "path": "2026_week_12.csv.gz",
+      "rows": 2769,
+      "sha256": "96a8b5061441be7f3fbaca61999a9c534806a0db5262771b3954356e7c2fda44"
+    },
+    {
+      "path": "2026_week_13.csv.gz",
+      "rows": 2369,
+      "sha256": "df5b8aa89fec380665efe291f5639d0415f0a4c8d63ad6a9340e25e0f705deb1"
+    },
+    {
+      "path": "2026_week_14.csv.gz",
+      "rows": 2623,
+      "sha256": "8aa039af09c56354b4e07096daa943518ee53173143c4f8d73ce97097230605b"
+    },
+    {
+      "path": "2026_week_15.csv.gz",
+      "rows": 2768,
+      "sha256": "842a386edc9c4fecc1894b75e05b071c3f545d3c408184e96c24a5e73e8b18f0"
+    }
+  ],
+  "status": "no component passed",
+  "training_games": 193,
+  "training_through": "2026-12-07",
+  "validation_from": "2026-12-17",
+  "validation_games": 16,
+  "validation_kind": "independent conditional-event components",
+  "validation_through": "2026-12-21",
+  "version": "64cded0624e5f4b2"
+}
