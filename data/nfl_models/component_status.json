@@ -377,7 +377,7 @@
       "sha256": "842a386edc9c4fecc1894b75e05b071c3f545d3c408184e96c24a5e73e8b18f0"
     }
   ],
-  "status": "no component passed",
+  "status": "already evaluated; waiting for new independent week",
   "training_games": 193,
   "training_through": "2026-12-07",
   "validation_from": "2026-12-17",
