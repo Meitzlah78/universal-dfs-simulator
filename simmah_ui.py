@@ -75,7 +75,7 @@ def render_diversity_controls(st, platform, mode, simulation_count):
     """Portfolio exposure choice is independent of construction-scenario choice."""
     legacy_key = f"portfolio_exposure_diversity_{platform}_{mode}_v1"
     slider_key = f"portfolio_exposure_diversity_{platform}_{mode}_scale10_v2"
-    default_value = 75 if (platform, mode) in (("DraftKings", "Showdown"), ("FanDuel", "Single Game")) else 50
+    default_value = 75 if (platform, mode) in (("DraftKings", "Showdown"), ("FanDuel", "Single Game"), ("FanDuel", "Full Roster")) else 50
     if slider_key not in st.session_state:
         st.session_state[slider_key] = float(st.session_state.get(legacy_key, default_value)) / 10
     level = st.slider("Lineup diversity",0.0,10.0,step=0.5,
