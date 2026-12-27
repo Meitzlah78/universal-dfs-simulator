@@ -1,9 +1,9 @@
 {
-  "checked_at": "2026-12-26T09:33:54.974818-05:00",
-  "through_date": "2026-12-25",
-  "lookback_days": 86,
-  "downloaded": 5,
-  "already_archived": 504,
+  "checked_at": "2026-12-27T09:57:20.443504-05:00",
+  "through_date": "2026-12-26",
+  "lookback_days": 87,
+  "downloaded": 8,
+  "already_archived": 509,
   "failures": [
     {
       "date": "2026-10-05",
