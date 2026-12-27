@@ -5427,9 +5427,8 @@ if platform == "FanDuel":
             )
         with build_cols[1]:
             portfolio_diversity, aggressiveness = render_diversity_controls(st, platform, lineup_mode, SIMULATION_COUNT)
-            fd_min_uniques = 1
             if lineup_mode == "Full Roster":
-                fd_min_uniques = st.selectbox(
+                st.selectbox(
                     "Minimum unique players", (1, 2, 3), key="fd_full_min_uniques",
                     help="Minimum player changes between any two selected lineups, regardless of slot. Reuses the scored pool and stops if the limits cannot be met.",
                 )
@@ -6033,7 +6032,8 @@ if platform == "FanDuel":
                     with st.spinner("Selecting a cap-compliant NFL portfolio (up to 30 seconds)..."):
                         _fd_diverse_portfolio = select_nfl_portfolio(st, fd_all_ranked, fd_slots, _fd_owned_count,
                             controls=fd_player_display.set_index("Name").to_dict("index"), diversity=portfolio_diversity,
-                            site="FanDuel", mode=lineup_mode, min_uniques=fd_min_uniques,
+                            site="FanDuel", mode=lineup_mode,
+                            min_uniques=st.session_state.get("fd_full_min_uniques", 1) if lineup_mode == "Full Roster" else 1,
                             previous=st.session_state.get("fd_assigned_display_" + lineup_mode.replace(" ", "_").lower()))
                     if _fd_diverse_portfolio is None:
                         workspace_stop(st, _loaded_slate_tabs, _pinned_slates)
