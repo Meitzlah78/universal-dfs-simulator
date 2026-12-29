@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-28T20:29:09.793754+00:00",
+  "checked_at": "2026-12-29T17:38:56.238946+00:00",
   "completed_weeks": [
     1,
     2,
@@ -15,17 +15,18 @@
     12,
     13,
     14,
-    15
+    15,
+    16
   ],
-  "games": 224,
+  "games": 240,
   "season": 2026,
   "sources": [
     {
-      "sha256": "46cc4464b0b8f0186408032b66243a986430a3c31068a0cc9c05b8eb170f001d",
+      "sha256": "091269ed99dfb2ac092f034487c926523ee452f324cd7a55b00128bbd4db9e7a",
       "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv"
     },
     {
-      "sha256": "34ff7d267285cf04fa9b36545a6df54e5f8702b74ad11e28dfad87f5d00b5c6b",
+      "sha256": "9a484e320c529fecab7dd5c9b07972dc6e04392b9af8d7bac28f30da4b5dbdae",
       "url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv"
     }
   ],
