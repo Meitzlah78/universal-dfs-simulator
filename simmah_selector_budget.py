@@ -4,6 +4,7 @@ Optional exact pregame bounds tighten the NBA FanDuel concentration solve.
 No caps are relaxed and the quality budget is unchanged.
 """
 import math
+from itertools import combinations
 from time import perf_counter
 import numpy as np
 import pandas as pd
@@ -20,13 +21,15 @@ class QualityNotCertified(RuntimeError):pass
 
 
 def select_quality_budget(candidates,slots,count,*,controls=None,automatic_max=80.,
-                          quality_metric='Top1',quality_loss=QUALITY_LOSS,time_limit=15.,diversify=True,tighten=False):
+                          quality_metric='Top1',quality_loss=QUALITY_LOSS,time_limit=15.,diversify=True,tighten=False,min_uniques=1):
     started=perf_counter()
     controls=controls or {};count=int(count)
     if count<1 or not 0<=quality_loss<1 or not 0<=automatic_max<=100 or time_limit<=0:
         raise ValueError('Invalid budget, cap, count, or solver limit')
     if not slots or quality_metric not in candidates or not set(slots)<=set(candidates):
         raise ValueError('Missing roster or quality columns')
+    if not isinstance(min_uniques, int) or not 1<=min_uniques<=min(3,len(slots)) or (min_uniques>1 and any(s in ('Captain','MVP') for s in slots)):
+        raise ValueError('Invalid minimum unique players for this roster')
     q=pd.to_numeric(candidates[quality_metric],errors='coerce')
     if not np.isfinite(q).all() or (q<0).any():raise ValueError('Finite nonnegative pregame quality required')
     if q.max()<=0:raise ValueError('No positive measured pregame quality')
@@ -65,19 +68,34 @@ def select_quality_budget(candidates,slots,count,*,controls=None,automatic_max=8
         role=sparse.csr_matrix((np.ones(m),(picks[:,0],np.arange(m))),shape=(p,m))
         add_constraints(role,'Captain' if special=='Captain' else 'MVP')
         add_constraints(overall-role,'Flex')
+    if min_uniques>1 and count>1:
+        # Lineups that share a subset this large are too similar.
+        shared_cores={}
+        core_size=len(slots)-min_uniques+1
+        for column, lineup in enumerate(picks):
+            for core in combinations(sorted(lineup),core_size):
+                shared_cores.setdefault(core,[]).append(column)
+        conflicts=[columns for columns in shared_cores.values() if len(columns)>1]
+        if conflicts:
+            columns=np.concatenate(conflicts)
+            group_rows=np.repeat(np.arange(len(conflicts)),[len(group) for group in conflicts])
+            rows.append(sparse.csr_matrix((np.ones(len(columns)),(group_rows,columns)),shape=(len(conflicts),m)))
+            lower.extend([0]*len(conflicts));upper.extend([1]*len(conflicts))
     a=sparse.vstack(rows,format='csc');lo=np.asarray(lower,float);hi=np.asarray(upper,float)
     limits=LinearConstraint(a,lo,hi);opts={'time_limit':float(time_limit),'mip_rel_gap':0.}
     first_started=perf_counter()
     first=milp(-scaled,integrality=np.ones(m),bounds=Bounds(np.zeros(m),np.ones(m)),constraints=limits,options=opts)
     first_seconds=perf_counter()-first_started
-    if first.status==2:raise CapConflict('No full portfolio satisfies the manual and automatic caps in this candidate pool; no limits relaxed')
+    if first.status==2:
+        requirements='manual and automatic caps' if min_uniques==1 else f'manual and automatic caps and minimum uniques ({min_uniques})'
+        raise CapConflict(f'No full portfolio satisfies the {requirements} in this candidate pool; no limits relaxed')
     if first.status!=0 or first.x is None:
         raise QualityNotCertified('Highest-quality feasible portfolio was not certified before solver termination; no caps relaxed')
     chosen=np.flatnonzero(first.x>.5)
     def check(ids):
         x=np.zeros(m);x[ids]=1;actual=a@x
         if len(ids)!=count or (actual<lo-1e-7).any() or (actual>hi+1e-7).any():
-            raise RuntimeError('Solver incumbent failed independent count/exposure validation')
+            raise RuntimeError('Solver incumbent failed independent count, exposure or overlap validation')
     check(chosen)
     optimum=float(quality[chosen].sum());scaled_opt=float(scaled[chosen].sum());floor=(1-quality_loss)*scaled_opt
     original=chosen.copy();best_concentration=float(np.square(np.asarray(overall[:,original].sum(axis=1)).ravel()).sum())
@@ -88,7 +106,7 @@ def select_quality_budget(candidates,slots,count,*,controls=None,automatic_max=8
         result=c.iloc[chosen].drop(columns='_q').copy().reset_index(drop=True)
         validate_exposure_limits(result,slots,controls)
         exposure=np.asarray(overall[:,chosen].sum(axis=1)).ravel()
-        result.attrs.update(version=VERSION,quality_optimum=optimum,
+        result.attrs.update(version=VERSION,min_uniques=min_uniques,quality_optimum=optimum,
             selected_quality=actual_quality,quality_loss_budget=quality_loss,
             actual_quality_loss=(optimum-actual_quality)/optimum,automatic_cap_pct=automatic_max,
             effective_automatic_cap_pct=automatic_max,max_exposure_pct=float(exposure.max()*100/count),

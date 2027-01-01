@@ -39,7 +39,7 @@ def render_status(st,portfolio):
         st.warning('Diversity search timed out. This portfolio passed the count, quality-budget and exposure checks; minimum concentration was not certified. Using this validated portfolio for assignment and export.')
 
 
-def select_for_app(st,candidates,slots,count,*,controls,diversity,site,mode,previous=None):
+def select_for_app(st,candidates,slots,count,*,controls,diversity,site,mode,previous=None,min_uniques=1):
     """Return a validated new portfolio or None; caller must stop on None.
 
     Existing assigned tables are never written here. Recovery copies survive
@@ -59,14 +59,14 @@ def select_for_app(st,candidates,slots,count,*,controls,diversity,site,mode,prev
         # makes the cache independent of the user's display ranking choice.
         candidates=candidates.sort_values(slots,kind='stable').reset_index(drop=True)
         sig=hashlib.sha256(pd.util.hash_pandas_object(candidates[slots+['Top1']],index=False).values.tobytes()+
-            json.dumps(dict(version=VERSION,count=int(count),controls=controls,diversity=float(diversity)),sort_keys=True,default=str).encode()).hexdigest()
+            json.dumps(dict(version=VERSION,count=int(count),controls=controls,diversity=float(diversity),min_uniques=min_uniques),sort_keys=True,default=str).encode()).hexdigest()
         cached=state.get(key+'_cache')
         if isinstance(cached,dict) and cached.get('signature')==sig:
             portfolio=candidates.iloc[cached['rows']].copy().reset_index(drop=True);portfolio.attrs.update(cached['attrs'])
         else:
             prepared=candidates.copy();prepared['_nfl_selector_row']=np.arange(len(prepared))
             portfolio=select_quality_budget(prepared,slots,int(count),controls=controls,
-                automatic_max=100-.4*float(diversity))
+                automatic_max=100-.4*float(diversity),min_uniques=min_uniques)
             rows=portfolio.pop('_nfl_selector_row').astype(int).tolist()
             portfolio.attrs['portfolio_selection']=VERSION
             portfolio.attrs['research_only']=False
