@@ -53,7 +53,7 @@ def rank_balanced(candidates, slots):
     ).drop(columns=['_balanced_roi', '_balanced_roster']).reset_index(drop=True)
 
 
-def _select_balanced_single(ranked, slots, controls):
+def _select_single_entry(ranked, slots, controls, quality_metric):
     """An SE has no concentration objective; honor all explicit role/overall limits."""
     from simmah_exposure_limits import validate_exposure_limits
     from math import ceil, floor
@@ -90,20 +90,21 @@ def _select_balanced_single(ranked, slots, controls):
         if all(required[role] <= picks[role] and not banned[role] & picks[role] for role in roles):
             result = ranked.iloc[[i]].copy().reset_index(drop=True)
             validate_exposure_limits(result, slots, controls)
-            score = float(result[BALANCED_METRIC].iloc[0])
+            score = float(result[quality_metric].iloc[0])
             result.attrs.update(quality_optimum=score, selected_quality=score,
                 quality_loss_budget=0., actual_quality_loss=0., automatic_cap_pct=100.,
                 effective_automatic_cap_pct=100., max_exposure_pct=100.,
                 diversity_optimal=True, diversity_requested=False)
             return result
-    raise ValueError('No single lineup satisfies the manual limits; no limits relaxed')
+    raise ValueError('No single lineup satisfies the manual limits; no limits relaxed. For one entry, any selected player needs a 100% maximum in the applicable role. Check locks, fades and minimums.')
 
 
 def render_status(st,portfolio):
     a=portfolio.attrs
     if a.get('portfolio_selection')!=VERSION:return
-    if a.get('quality_metric') == BALANCED_METRIC and not a.get('diversity_requested', True):
-        st.caption("Single entry: highest feasible Balanced score; no automatic diversity cap. Manual limits stay enforced.")
+    if a.get('single_entry'):
+        objective = 'Balanced score' if a.get('quality_metric') == BALANCED_METRIC else 'Top 1%'
+        st.caption(f"Single entry: highest feasible {objective}; no automatic diversity cap. Manual limits stay enforced.")
     else:
         objective = 'Balanced score' if a.get('quality_metric') == BALANCED_METRIC else 'Top 1%'
         st.caption(f"Portfolio quality budget: at least 95% of the best feasible {objective} total. "
@@ -131,15 +132,23 @@ def select_for_app(st,candidates,slots,count,*,controls,diversity,site,mode,prev
                   for name,cfg in (controls or {}).items()}
         # Table sorting is not a selection input. Canonical roster order also
         # makes the cache independent of the user's display ranking choice.
+        single_entry = int(count) == 1
         settings=dict(version=VERSION,count=int(count),controls=controls,diversity=float(diversity))
+        if single_entry:
+            # In one entry all selected players necessarily have 100% exposure.
+            # The automatic multi-entry cap must not make selection infeasible.
+            settings.update(diversity=None, single_entry_version=1)
         if quality_metric == BALANCED_METRIC:
             candidates=rank_balanced(candidates, slots)
             settings.update(quality_metric=BALANCED_METRIC, balanced_version=1)
-            if int(count)==1:
-                settings['diversity']=None
             signature_columns=slots+[BALANCED_METRIC]
         elif quality_metric == 'Top1':
             candidates=candidates.sort_values(slots,kind='stable').reset_index(drop=True)
+            if single_entry:
+                rates=pd.to_numeric(candidates['Top1'],errors='coerce')
+                if not np.isfinite(rates).all() or not ((rates >= 0) & (rates <= 1)).all():
+                    raise ValueError('Single entry requires valid Top 1% probabilities.')
+                candidates=candidates.assign(Top1=rates).sort_values('Top1',ascending=False,kind='stable').reset_index(drop=True)
             signature_columns=slots+['Top1']
         else:
             raise ValueError('Unsupported NFL portfolio objective')
@@ -150,12 +159,12 @@ def select_for_app(st,candidates,slots,count,*,controls,diversity,site,mode,prev
             portfolio=candidates.iloc[cached['rows']].copy().reset_index(drop=True);portfolio.attrs.update(cached['attrs'])
         else:
             prepared=candidates.copy();prepared['_nfl_selector_row']=np.arange(len(prepared))
-            if quality_metric == BALANCED_METRIC:
-                if int(count)==1:
-                    portfolio=_select_balanced_single(prepared,slots,controls)
-                else:
-                    portfolio=select_quality_budget(prepared,slots,int(count),controls=controls,
-                        automatic_max=100-.4*float(diversity),quality_metric=BALANCED_METRIC)
+            if single_entry:
+                portfolio=_select_single_entry(prepared,slots,controls,quality_metric)
+                portfolio.attrs.update(single_entry=True,quality_metric=quality_metric)
+            elif quality_metric == BALANCED_METRIC:
+                portfolio=select_quality_budget(prepared,slots,int(count),controls=controls,
+                    automatic_max=100-.4*float(diversity),quality_metric=BALANCED_METRIC)
                 portfolio.attrs['quality_metric']=BALANCED_METRIC
             else:
                 portfolio=select_quality_budget(prepared,slots,int(count),controls=controls,
