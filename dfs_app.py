@@ -5943,6 +5943,18 @@ if platform == "FanDuel":
                 render_value_leverage_finder(fd_player_display, fd_rank_source,
                     st.session_state.get("fd_contest_field_" + lineup_mode.replace(" ", "_").lower()),
                     fd_slots, "fd_" + lineup_mode, "MVP" if lineup_mode == "Single Game" else None)
+                # Balanced is only offered for real, current-contest simulated finish
+                # probabilities, never the projection-only fallback or pooled contests.
+                from simmah_nfl_portfolio import BALANCED_METRIC, rank_balanced
+                _fd_balanced_ready = False
+                if (isinstance(fd_rank_source, pd.DataFrame) and not fd_rank_source.empty
+                        and not _fd_multi_contest
+                        and full_roster_contest_parameters(st.session_state.get("selected_fd_contest"), 1)["payouts_known"]):
+                    try:
+                        _fd_balanced_ranked = rank_balanced(fd_rank_source, fd_slots)
+                        _fd_balanced_ready = True
+                    except ValueError:
+                        pass
                 if not isinstance(fd_rank_source, pd.DataFrame) or fd_rank_source.empty:
                     fd_rank_source = add_field_ranking_metrics(fd_results, fd_results["ProjectedPoints"].to_numpy(dtype=float))
                 # Persistent FanDuel Full Roster sanity check and opponent lineup viewer.
@@ -6004,12 +6016,23 @@ if platform == "FanDuel":
                         st.caption("FanDuel field sanity and opponent lineup info will appear here after Contest SIM builds the opponent field.")
 
                 _fd_rank_options = [label for label, column in PORTFOLIO_METRICS.items() if column in fd_rank_source.columns]
+                if _fd_balanced_ready:
+                    _fd_rank_options.append("Balanced")
+                _fd_rank_key = "fd_rank_metric_top1_default_v2_" + lineup_mode.replace(" ", "_").lower()
+                if st.session_state.get(_fd_rank_key) == "Balanced" and not _fd_balanced_ready:
+                    st.session_state.pop(_fd_rank_key, None)
                 fd_rank_label = st.selectbox(
                     "Rank lineups by", _fd_rank_options, index=_fd_rank_options.index("Top 1%") if "Top 1%" in _fd_rank_options else 0,
-                    key="fd_rank_metric_top1_default_v2_" + lineup_mode.replace(" ", "_").lower()
+                    key=_fd_rank_key
                 )
-                fd_rank_column = PORTFOLIO_METRICS[fd_rank_label]
-                fd_rank_source = fd_rank_source.sort_values(fd_rank_column, ascending=False, kind="stable").reset_index(drop=True)
+                if fd_rank_label == "Balanced" and _fd_balanced_ready:
+                    fd_rank_column = BALANCED_METRIC
+                    fd_rank_source = _fd_balanced_ranked
+                else:
+                    fd_rank_column = PORTFOLIO_METRICS[fd_rank_label]
+                    fd_rank_source = fd_rank_source.sort_values(fd_rank_column, ascending=False, kind="stable").reset_index(drop=True)
+                if not _fd_balanced_ready:
+                    st.caption("Balanced becomes available after a single contest's complete SIM with confirmed field size and payscale.")
                 fd_rank_count = st.number_input(
                     "Number of lineups to show", min_value=1, max_value=max(1, len(fd_rank_source)),
                     value=min(max(1, len(fd_rank_source)), max(1, len(fd_assignment_entries) if fd_all_contests else int((st.session_state.get("selected_fd_contest") or {}).get("your_entries") or 20))), step=1,
@@ -6028,11 +6051,15 @@ if platform == "FanDuel":
                         _fd_diverse_portfolio = select_nfl_portfolio(st, fd_all_ranked, fd_slots, _fd_owned_count,
                             controls=fd_player_display.set_index("Name").to_dict("index"), diversity=portfolio_diversity,
                             site="FanDuel", mode=lineup_mode,
-                            previous=st.session_state.get("fd_assigned_display_" + lineup_mode.replace(" ", "_").lower()))
+                            previous=st.session_state.get("fd_assigned_display_" + lineup_mode.replace(" ", "_").lower()),
+                            quality_metric=fd_rank_column if fd_rank_column == "BalancedScore" else "Top1")
                     if _fd_diverse_portfolio is None:
                         workspace_stop(st, _loaded_slate_tabs, _pinned_slates)
                     fd_all_ranked = put_portfolio_first(fd_all_ranked, _fd_diverse_portfolio, fd_slots)
-                    st.caption("Portfolio selection uses Top 1% with a 5% total-quality budget. The ranking choice sorts the table only; candidate alternatives remain available below.")
+                    if fd_rank_label == "Balanced":
+                        st.caption("Balanced assigns entries using an equal-weight average of Cash % and Top 1% candidate percentile ranks (0–1 score). For multiple entries, the 5% quality budget and existing exposure/diversity constraints remain in force.")
+                    else:
+                        st.caption("Portfolio selection uses Top 1% with a 5% total-quality budget. The ranking choice sorts the table only; candidate alternatives remain available below.")
                 with _tab_lineups:
                     _fd_diverse_portfolio = render_editor(st, _fd_diverse_portfolio, fd_user_pool, fd_slots,
                         "FanDuel", lineup_mode, st.session_state.get("selected_fd_contest", {}),
@@ -6137,7 +6164,7 @@ if platform == "FanDuel":
                         "ContestScore", "WinRate", "Top1", "Top5", "Top10", "CashRate",
                         "AvgPercentile", "Entry Fee ($)", "Expected Prize ($)",
                         "Expected Net ($)", "Expected ROI (%)", "Estimated Full Field Rank",
-                        "Exact Matches in Final Field", "Estimated Field Copies",
+                        "Exact Matches in Final Field", "Estimated Field Copies", "BalancedScore",
                     ]:
                         if metric_col in fd_display.columns:
                             fd_display_columns.append(metric_col)
