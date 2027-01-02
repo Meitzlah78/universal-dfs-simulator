@@ -6052,7 +6052,7 @@ if platform == "FanDuel":
                             controls=fd_player_display.set_index("Name").to_dict("index"), diversity=portfolio_diversity,
                             site="FanDuel", mode=lineup_mode,
                             previous=st.session_state.get("fd_assigned_display_" + lineup_mode.replace(" ", "_").lower()),
-                            quality_metric=BALANCED_METRIC if fd_rank_label == "Balanced" else "Top1")
+                            quality_metric=fd_rank_column if fd_rank_column == "BalancedScore" else "Top1")
                     if _fd_diverse_portfolio is None:
                         workspace_stop(st, _loaded_slate_tabs, _pinned_slates)
                     fd_all_ranked = put_portfolio_first(fd_all_ranked, _fd_diverse_portfolio, fd_slots)
