@@ -94,6 +94,9 @@ def test_se_selection_rejects_impossible_controls():
     assert any('no limits relaxed' in m for m in st.messages)
 
 
+def load_tests(loader, tests, pattern):
+    return unittest.TestSuite(unittest.FunctionTestCase(func) for name,func in sorted(globals().items()) if name.startswith("test_"))
+
+
 if __name__ == "__main__":
-    suite = unittest.TestSuite(unittest.FunctionTestCase(func) for name,func in sorted(globals().items()) if name.startswith("test_"))
-    raise SystemExit(not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful())
+    unittest.main()
