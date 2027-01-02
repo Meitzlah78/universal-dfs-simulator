@@ -129,15 +129,22 @@ class WorkflowIntegrationTest(unittest.TestCase):
                     and isinstance(n.value.func,ast.Name) and n.value.func.id=='select_nfl_portfolio'):nodes.append(n)
             if name=='fd_export_portfolio' and isinstance(n.value,ast.Call) and ast.unparse(n.value)=='_fd_diverse_portfolio.copy()':nodes.append(n)
         pool,frame,slots=self.portfolio_fixture()
-        for shown in [3,100]:
-            ns={'np':np,'pd':pd,'select_nfl_portfolio':select_for_app,'fd_all_ranked':frame,
-                'fd_slots':slots,'fd_rank_column':'Top1','fd_rank_count':shown,'fd_all_contests':False,'portfolio_diversity':0,
-                'fd_player_display':pool,'lineup_mode':'Single Game','st':UI({'selected_fd_contest':{'your_entries':20}}),
-                'full_roster_contest_parameters':lambda *args:{'owned':20}}
-            exec(compile(ast.Module(body=nodes,type_ignores=[]),'app','exec'),ns)
-            assigned=ns['fd_export_portfolio']
-            self.assertEqual(len(assigned),20)
-            self.assertEqual(assigned[slots].apply(lambda row:tuple(sorted(row)),axis=1).nunique(),20)
+        frame['CashRate']=np.linspace(.05,.95,len(frame))
+        for objective in ['Top1','BalancedScore']:
+            for shown in [3,100]:
+                ns={'np':np,'pd':pd,'select_nfl_portfolio':select_for_app,'fd_all_ranked':frame,
+                    'fd_slots':slots,'fd_rank_column':objective,'fd_rank_count':shown,'fd_all_contests':False,'portfolio_diversity':0,
+                    'fd_player_display':pool,'lineup_mode':'Single Game','st':UI({'selected_fd_contest':{'your_entries':20}}),
+                    'full_roster_contest_parameters':lambda *args:{'owned':20}}
+                exec(compile(ast.Module(body=nodes,type_ignores=[]),'app','exec'),ns)
+                assigned=ns['fd_export_portfolio']
+                self.assertEqual(len(assigned),20)
+                self.assertEqual(assigned[slots].apply(lambda row:tuple(sorted(row)),axis=1).nunique(),20)
+                if objective=='BalancedScore':
+                    self.assertIn('BalancedScore',assigned)
+                    self.assertEqual(assigned.attrs.get('quality_metric'),'BalancedScore')
+                else:
+                    self.assertNotIn('BalancedScore',assigned)
 
     def test_classic_assignment_matches_owned_entries_not_display_count(self):
         from simmah_nfl_portfolio import select_for_app
