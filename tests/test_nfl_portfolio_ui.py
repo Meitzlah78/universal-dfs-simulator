@@ -73,6 +73,37 @@ class UISelectionTests(unittest.TestCase):
             c=c.iloc[::-1].copy();c['Mean']=99
             result=select_for_app(st,c,['X','Y'],2,controls={},diversity=50,site='DraftKings',mode='Classic')
         self.assertEqual(solver.call_count,1);self.assertTrue(result.Mean.eq(99).all())
+    def test_default_single_entry_ignores_automatic_diversity_in_all_formats(self):
+        for site,mode in [('DraftKings','Showdown'),('DraftKings','Classic'),('FanDuel','Single Game'),('FanDuel','Full Roster')]:
+            st=UI();c=candidates().iloc[::-1].copy()
+            with patch('simmah_nfl_portfolio.select_quality_budget',side_effect=AssertionError('SE must not use the multi-entry MILP')):
+                for diversity in [0,75,100]:
+                    result=select_for_app(st,c,['X','Y'],1,controls={},diversity=diversity,site=site,mode=mode)
+                    self.assertEqual(result.X.tolist(),['A'])
+                    self.assertEqual(result.attrs['automatic_cap_pct'],100.)
+                    self.assertFalse(result.attrs['diversity_requested'])
+                    self.assertEqual(result.attrs['quality_loss_budget'],0.)
+            self.assertTrue(any('no automatic diversity cap' in m for m in st.messages))
+
+    def test_single_entry_enforces_manual_caps_and_required_players(self):
+        st=UI()
+        result=select_for_app(st,candidates(),['X','Y'],1,controls={'A':{'Max Exposure %':70}},
+            diversity=75,site='FanDuel',mode='Full Roster')
+        self.assertEqual(result.X.tolist(),['C'])
+        result=select_for_app(st,candidates(),['X','Y'],1,controls={'E':{'Lock':True}},
+            diversity=75,site='FanDuel',mode='Full Roster')
+        self.assertEqual(result.X.tolist(),['E'])
+        result=select_for_app(st,candidates(),['X','Y'],1,controls={'A':{'Max Exposure %':70,'Lock':True}},
+            diversity=75,site='FanDuel',mode='Full Roster')
+        self.assertIsNone(result)
+        self.assertTrue(any('no limits relaxed' in m for m in st.messages))
+
+    def test_se_zero_top1_probabilities_still_produce_deterministic_legal_entry(self):
+        c=candidates().iloc[::-1].copy();c['Top1']=0.
+        result=select_for_app(UI(),c,['X','Y'],1,controls={},diversity=75,site='FanDuel',mode='Full Roster')
+        self.assertEqual(result.X.tolist(),['A'])
+        self.assertEqual(result.attrs['selected_quality'],0.)
+
     def test_context_scope_and_missing_top1(self):
         st=UI({'selected_fd_contest':{'id':'one'}});a=selection_key(st.session_state,'FanDuel','Single Game')
         st.session_state['selected_fd_contest']={'id':'two'};b=selection_key(st.session_state,'FanDuel','Single Game');self.assertNotEqual(a,b)
